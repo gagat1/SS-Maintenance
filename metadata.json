@@ -1,0 +1,6 @@
+{
+  "name": "SS Maintenance",
+  "description": "Layanan profesional perawatan, perbaikan, dan konsultasi teknis mesin espresso komersial di Wonosobo, Jawa Tengah, Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
