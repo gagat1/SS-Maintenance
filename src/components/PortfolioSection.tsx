@@ -1,19 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import {
-  PORTFOLIO_CATEGORIES,
-  PORTFOLIO_ENTRIES,
-  type PortfolioCategory,
-} from '../config/business';
+import { PORTFOLIO_ENTRIES } from '../config/business';
 import { SafeImage } from './SafeImage';
 
 export const PortfolioSection: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<PortfolioCategory>('ALL');
-
-  const visibleEntries =
-    selectedCategory === 'ALL'
-      ? PORTFOLIO_ENTRIES
-      : PORTFOLIO_ENTRIES.filter((item) => item.category === selectedCategory);
 
   return (
     <section id="portfolio" className="border-b border-[#292929] bg-[#101010]">
@@ -38,36 +28,9 @@ export const PortfolioSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Kategori portofolio pekerjaan"
-          className="flex flex-wrap items-center gap-2 pb-8 border-b border-[#292929]"
-        >
-          {PORTFOLIO_CATEGORIES.map((category) => {
-            const isActive = selectedCategory === category.id;
-            return (
-              <button
-                key={category.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setSelectedCategory(category.id)}
-                className={`min-h-[38px] px-3.5 py-2 rounded-[6px] border font-mono text-[11px] uppercase tracking-[0.06em] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive
-                    ? 'border-[#F97316] bg-[#F97316]/12 text-[#F5F5F5]'
-                    : 'border-[#292929] bg-[#151515] text-[#A1A1AA] hover:border-[#737373] hover:text-[#F5F5F5]'
-                }`}
-              >
-                {category.label}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Portfolio Grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visibleEntries.map((entry, index) => (
+        <div className="pt-10 border-t border-[#292929] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PORTFOLIO_ENTRIES.map((entry, index) => (
             <motion.article
               key={entry.id}
               initial={{ opacity: 0, y: 12 }}
